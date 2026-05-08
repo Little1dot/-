@@ -1,0 +1,35 @@
+# 项目业务配置（非敏感，可提交到 git）
+# 敏感配置（密码、API Key 等）请放在 .env 中
+
+agent:
+  # 外部数据 CSV 路径（相对项目根目录）
+  external_data_path: "data/external_data.csv"
+
+  # 记忆管理
+  memory:
+    max_window_tokens: 1200
+    overflow_tokens: 2400
+    target_tokens_after_compress: 1200
+    min_recent_turns: 2
+    long_term:
+      enabled: true
+      archive_enabled: true
+      vector_index_enabled: true
+      snapshot_enabled: true
+      retrieval_top_k: 5
+      retrieval_scope_default: "current_session"
+      snapshot_turn_interval: 8
+      snapshot_token_interval: 4000
+      max_tool_return_tokens: 1200
+
+  # 路由
+  router:
+    fast_route_threshold: 0.86
+
+  # 语义缓存
+  semantic_cache:
+    threshold: 0.95
+
+  # 冒烟测试
+  smoke_test:
+    default_session_title: "冒烟测试会话"
